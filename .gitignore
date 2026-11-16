@@ -8,7 +8,6 @@
 
 # Local machine-specific CMake configuration
 /CMakeUserPresets.json
-/CMakePresets.json
 
 # macOS
 .DS_Store

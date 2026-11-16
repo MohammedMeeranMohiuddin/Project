@@ -1,0 +1,17 @@
+
+# Build output
+/build/
+/out/
+
+# vcpkg installed dependencies
+/vcpkg_installed/
+
+# Local machine-specific CMake configuration
+/CMakeUserPresets.json
+/CMakePresets.json
+
+# macOS
+.DS_Store
+
+# VS Code
+.vscode/

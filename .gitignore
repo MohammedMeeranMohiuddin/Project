@@ -1,16 +1,57 @@
 
-# Build output
+# ==============================
+# Build directories
+# ==============================
+
 /build/
 /out/
+/cmake-build-*/
 
-# vcpkg installed dependencies
+# ==============================
+# vcpkg
+# ==============================
+
 /vcpkg_installed/
 
-# Local machine-specific CMake configuration
+# ==============================
+# CMake local configuration
+# ==============================
+
 /CMakeUserPresets.json
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
 
-# macOS
-.DS_Store
+# ==============================
+# IDE files
+# ==============================
 
-# VS Code
+# CLion / JetBrains
+.idea/
+
+# Visual Studio Code
 .vscode/
+
+# Visual Studio
+.vs/
+
+# ==============================
+# Compiled binaries and objects
+# ==============================
+
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+
+# ==============================
+# Operating systems
+# ==============================
+
+.DS_Store
+Thumbs.db

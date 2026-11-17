@@ -1,47 +1,74 @@
-#include <SDL3/SDL.h>
-#include <iostream>
+#include  <SDL3/SDL.h>
+#include  <SDL3/SDL_main.h>
 
-int main()
-{
-    if (!SDL_Init(SDL_INIT_VIDEO))
-    {
-        std::cerr << "SDL initialization failed: "
-                  << SDL_GetError() << '\n';
-        return 1;
+// State Function;
+struct SDLState {
+    SDL_Window *window;
+    SDL_Renderer *renderer;
+};
+
+void cleanup(SDLState &state);
+
+//Main Function
+int main() {
+
+    //Initialisation Error Fallback
+    if (!SDL_Init(SDL_INIT_VIDEO)) {
+        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Error", "Error Initialising SDL3",nullptr);
     }
 
-    SDL_Window* window = SDL_CreateWindow(
-        "Project - SDL3 Test",
-        1280,
-        720,
-        SDL_WINDOW_RESIZABLE
-    );
 
-    if (!window)
-    {
-        std::cerr << "Window creation failed: "
-                  << SDL_GetError() << '\n';
-
-        SDL_Quit();
-        return 1;
-    }
-
+    //Variables;
     bool running = true;
-    SDL_Event event;
+    SDLState state;
+    int width = 1280;
+    int height = 720;
+    state.window = SDL_CreateWindow("NexCore",width,height,0);
+    state.renderer = SDL_CreateRenderer(state.window,nullptr);
 
-    while (running)
-    {
-        while (SDL_PollEvent(&event))
-        {
-            if (event.type == SDL_EVENT_QUIT)
-            {
-                running = false;
+    //Window Error Fallback
+    if (!state.window) {
+        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR,"Error","Error Initialising Window",nullptr);
+        cleanup(state);
+        return 1;
+    }
+
+    // Renderer Error Fallback;
+    if (!state.renderer) {
+        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR,"Error", "Error Creating The Renderer", nullptr);
+        cleanup(state);
+        return 1;
+    }
+
+
+    //Game Loop;
+    while (running) {
+        SDL_Event event { 0 };
+        while (SDL_PollEvent(&event)) {
+            switch (event.type) {
+                case SDL_EVENT_QUIT : {
+                    running = false;
+                    break;
+                }
             }
         }
+        // Draw;
+        SDL_SetRenderDrawColor(state.renderer, 255,255,255, 255);
+
+        //Clear;
+        SDL_RenderClear(state.renderer);
+
+        //Swap Buffers.
+        SDL_RenderPresent(state.renderer);
     }
 
-    SDL_DestroyWindow(window);
-    SDL_Quit();
-
+    //Cleanup And Quit;
+    cleanup(state);
     return 0;
+}
+
+void cleanup(SDLState &state) {
+    SDL_DestroyWindow(state.window);
+    SDL_DestroyRenderer(state.renderer);
+    SDL_Quit();
 }

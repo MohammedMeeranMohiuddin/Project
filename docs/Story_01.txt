@@ -1,0 +1,266 @@
+[Screen fades in.]
+
+The sound of an old bus engine.
+
+Rain hits the windows.
+
+The bus travels through a nearly empty city. The protagonist sits beside the window, looking outside.
+
+Abandoned cars. Closed shops. Empty roads.
+
+Something doesn't feel right.
+
+A passenger asks the driver:
+
+Passenger: "How much longer?"
+
+Driver: "Not long. Just stay seated."
+
+Suddenly, the driver slams the brakes.
+
+[CRASH!]
+
+A wrecked vehicle blocks the road.
+
+The driver looks ahead and freezes.
+
+Driver: "Everybody out! NOW!"
+
+Passengers begin rushing out.
+
+The protagonist grabs his backpack and gets off the bus.
+
+He looks around.
+
+The driver starts the engine again.
+
+Protagonist: "Wait! Where are you going?!"
+
+The bus drives away.
+
+He's alone.
+
+[A distant scream echoes through the street.]
+
+[Gameplay begins.]
+
+The protagonist checks his backpack.
+
+Inside:
+- A handgun.
+- A small amount of ammunition.
+- A bottle of water.
+- A flashlight.
+He has no idea what's happening.
+
+He starts walking down the street.
+
+A car alarm suddenly goes off.
+
+Something emerges from behind a vehicle.
+
+It's a person.
+
+Or at least, it used to be.
+
+Protagonist: "Hey! Are you alright?"
+
+The figure turns towards him.
+
+It starts moving closer.
+
+Protagonist: "Stay back!"
+
+The creature continues approaching.
+
+[Gameplay tutorial: Combat]
+
+The player must defend himself.
+
+After the encounter, the street becomes quiet again.
+
+The protagonist looks at what happened.
+
+Protagonist: "What the hell is going on?"
+
+He notices a nearby house with its front door slightly open.
+
+It's getting dark.
+
+He decides to investigate.
+
+The protagonist enters the house.
+
+He carefully closes the door.
+
+[Door creaks.]
+
+He explores the rooms.
+
+The house appears to have been abandoned in a hurry.
+
+A television is still on, showing static.
+
+A cup of coffee sits on a table.
+
+Family photographs hang on the wall.
+
+He searches for anything useful.
+
+He finds:
+- A few supplies.
+- A spare flashlight battery.
+- A first-aid kit.
+He walks upstairs.
+
+A bedroom door is open.
+
+Inside, there's a radio sitting on a desk.
+
+He turns it on.
+
+Static.
+
+He adjusts the dial.
+
+Nothing.
+
+Then...
+
+Radio: "Hello? Can anyone hear me?"
+
+The protagonist stops.
+
+Radio: "This is Emergency Station 04. We are requesting immediate assistance. If anyone is receiving this transmission, please respond."
+
+Protagonist: "Hello?! Can you hear me?"
+
+He tries responding.
+
+Only static.
+
+Then the radio speaks again.
+
+Radio: "The facility... something went wrong... We cannot hold them much longer..."
+
+A loud interference noise interrupts the transmission.
+
+Radio: "Do not let them reach the—"
+
+The signal disappears.
+
+Silence.
+
+The protagonist stares at the radio.
+
+Protagonist: "What facility?"
+
+He tries adjusting the frequency again.
+
+Nothing.
+
+Night falls.
+
+The protagonist blocks the front door and turns off the lights.
+
+He sits beside the window.
+
+Outside, several figures wander through the street.
+
+He picks up the radio again.
+
+Static.
+
+Then a faint voice.
+
+Radio: "Station 04... anyone... please..."
+
+He responds.
+
+Protagonist: "I'm here! Where are you?!"
+
+For a moment, there's a response.
+
+Radio: "If you're hearing this... follow the road north... Look for the emergency signs..."
+
+The signal cuts out.
+
+Suddenly...
+
+[BANG! BANG! BANG!]
+
+Something hits the front door.
+
+The protagonist gets up.
+
+Another hit.
+
+He steps away from the door.
+
+The banging stops.
+
+A few seconds pass.
+
+Then everything becomes silent.
+
+He slowly returns to the window.
+
+Outside, a distant building has a faint red light flashing on its rooftop.
+
+He looks towards it.
+
+Protagonist: "Station 04..."
+
+He looks down at the radio.
+
+Protagonist: "I need to find out what's happening."
+
+The protagonist packs his supplies.
+
+He takes one last look at the house.
+
+Before leaving, he turns the radio on again.
+
+Static.
+
+Then...
+
+Radio: "Attention... This is an automated emergency broadcast..."
+
+A long pause.
+
+Radio: "The emergency response system is no longer operational."
+
+The protagonist stands still.
+
+Radio: "For your safety, remain indoors. Do not approach restricted areas."
+
+The transmission repeats.
+
+He turns off the radio.
+
+He walks downstairs and opens the door.
+
+The street is covered in fog.
+
+He checks the road north.
+
+It's dangerous.
+
+But it's the only lead he has.
+
+Protagonist: "Alright. Let's find this Station 04."
+
+[Camera slowly pulls away.]
+
+The protagonist walks into the abandoned street.
+
+The camera moves upward, revealing the ruined city.
+
+Far beyond the buildings, something flashes beneath the clouds.
+
+A strange blue light.
+
+[Screen fades to black.]
+
+END OF CHAPTER 1

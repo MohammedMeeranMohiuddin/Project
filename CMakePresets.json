@@ -1,70 +1,75 @@
 
 {
-  "version": 3,
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 25,
+    "patch": 0
+  },
   "configurePresets": [
     {
-      "name": "windows-base",
+      "name": "Mac Base",
       "hidden": true,
       "generator": "Ninja",
       "binaryDir": "${sourceDir}/out/build/${presetName}",
-      "installDir": "${sourceDir}/out/install/${presetName}",
-      "cacheVariables": {
-        "CMAKE_C_COMPILER": "cl.exe",
-        "CMAKE_CXX_COMPILER": "cl.exe"
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Darwin"
       },
+      "environment": {
+        "VCPKG_ROOT": "${sourceDir}/vcpkg"
+      },
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/vcpkg/scripts/buildsystems/vcpkg.cmake",
+        "CMAKE_OSX_ARCHITECTURES": "arm64"
+      }
+    },
+    {
+      "name": "Windows Base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
       "condition": {
         "type": "equals",
         "lhs": "${hostSystemName}",
         "rhs": "Windows"
+      },
+      "environment": {
+        "VCPKG_ROOT": "${sourceDir}/vcpkg"
+      },
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/vcpkg/scripts/buildsystems/vcpkg.cmake"
       }
     },
     {
-      "name": "x64-debug",
-      "displayName": "Windows x64 Debug",
-      "inherits": "windows-base",
-      "architecture": {
-        "value": "x64",
-        "strategy": "external"
-      },
+      "name": "Mac Debug",
+      "displayName": "macOS ARM64 Debug",
+      "inherits": "Mac Base",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug"
       }
     },
     {
-      "name": "x64-release",
-      "displayName": "Windows x64 Release",
-      "inherits": "x64-debug",
+      "name": "Mac Release",
+      "displayName": "macOS ARM64 Release",
+      "inherits": "Mac Base",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release"
       }
     },
     {
-      "name": "mac-base",
-      "hidden": true,
-      "generator": "Ninja",
-      "binaryDir": "${sourceDir}/out/build/${presetName}",
-      "installDir": "${sourceDir}/out/install/${presetName}",
-      "cacheVariables": {
-        "CMAKE_OSX_ARCHITECTURES": "arm64"
-      },
-      "condition": {
-        "type": "equals",
-        "lhs": "${hostSystemName}",
-        "rhs": "Darwin"
-      }
-    },
-    {
-      "name": "mac-arm64-debug",
-      "displayName": "macOS ARM64 Debug",
-      "inherits": "mac-base",
+      "name": "Windows Debug",
+      "displayName": "Windows x64 Debug",
+      "inherits": "Windows Base",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug"
       }
     },
     {
-      "name": "mac-arm64-release",
-      "displayName": "macOS ARM64 Release",
-      "inherits": "mac-base",
+      "name": "Windows Release",
+      "displayName": "Windows x64 Release",
+      "inherits": "Windows Base",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release"
       }
@@ -72,20 +77,20 @@
   ],
   "buildPresets": [
     {
-      "name": "windows-debug",
-      "configurePreset": "x64-debug"
-    },
-    {
-      "name": "windows-release",
-      "configurePreset": "x64-release"
-    },
-    {
       "name": "mac-debug",
-      "configurePreset": "mac-arm64-debug"
+      "configurePreset": "Mac Debug"
     },
     {
       "name": "mac-release",
-      "configurePreset": "mac-arm64-release"
+      "configurePreset": "Mac Release"
+    },
+    {
+      "name": "windows-debug",
+      "configurePreset": "Windows Debug"
+    },
+    {
+      "name": "windows-release",
+      "configurePreset": "Windows Release"
     }
   ]
 }

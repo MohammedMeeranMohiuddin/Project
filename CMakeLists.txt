@@ -15,6 +15,7 @@ find_package(SDL3_image CONFIG REQUIRED)
 
 add_executable(main
         src/main.cpp
+        src/main.cpp
 )
 
 target_link_libraries(main

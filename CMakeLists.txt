@@ -15,7 +15,12 @@ find_package(SDL3_image CONFIG REQUIRED)
 
 add_executable(main
         src/main.cpp
-        src/main.cpp
+)
+
+add_custom_command(TARGET main POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${CMAKE_CURRENT_SOURCE_DIR}/data"
+        "$<TARGET_FILE_DIR:main>/data"
 )
 
 target_link_libraries(main

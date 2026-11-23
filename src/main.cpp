@@ -1,5 +1,6 @@
 #include  <SDL3/SDL.h>
 #include  <SDL3/SDL_main.h>
+#include  <SDL3_image/SDL_image.h>
 
 // State Function;
 struct SDLState {
@@ -40,6 +41,26 @@ int main() {
         return 1;
     }
 
+    //IMage Loading.
+    SDL_IOStream *idleFile = SDL_IOFromFile("data/idle.png", "rb");
+    SDL_Surface *idleSurface = idleFile ? IMG_LoadPNG_IO(idleFile) : nullptr;
+    if (idleFile) {
+        SDL_CloseIO(idleFile);
+    }
+
+    SDL_Texture *idleTexture = idleSurface
+        ? SDL_CreateTextureFromSurface(state.renderer, idleSurface)
+        : nullptr;
+    if (idleSurface) {
+        SDL_DestroySurface(idleSurface);
+    }
+
+    if (!idleTexture) {
+        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Error", SDL_GetError(), state.window);
+        cleanup(state);
+        return 1;
+    }
+
 
     //Game Loop;
     while (running) {
@@ -57,12 +78,14 @@ int main() {
 
         //Clear;
         SDL_RenderClear(state.renderer);
+        SDL_RenderTexture(state.renderer,idleTexture,nullptr,nullptr);
 
         //Swap Buffers.
         SDL_RenderPresent(state.renderer);
     }
 
     //Cleanup And Quit;
+    SDL_DestroyTexture(idleTexture);
     cleanup(state);
     return 0;
 }

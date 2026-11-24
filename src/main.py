@@ -1,5 +1,6 @@
-import pygame  # pyright: ignore[reportMissingImports]
+import pygame
 
+from scripts.Entity import Entity
 from scripts.Input import InputHandler
 from scripts.Player import Player
 
@@ -22,9 +23,43 @@ class Main:
         #Player;
         self.player = Player(self.window,self.input)
 
+        #Test Entity;
+        # Test Room
+        # NexCore Test Room
+        self.entities = []
+
+        wall_data = [
+            # Outer walls
+            ((60, 60), (300, 20)),
+            ((440, 60), (300, 20)),
+            ((60, 80), (20, 460)),
+            ((740, 80), (20, 170)),
+            ((740, 330), (20, 210)),
+            ((80, 540), (660, 20)),
+
+            # Internal walls
+            ((220, 160), (20, 180)),
+            ((240, 320), (180, 20)),
+            ((500, 160), (20, 160)),
+
+            # Furniture / obstacles
+            ((580, 400), (80, 60)),
+            ((350, 420), (100, 50)),
+        ]
+
+        for position, size in wall_data:
+            self.entities.append(
+                Entity(self.window, position, size)
+            )
+        
+
     def update(self) -> None:
-        self.player.update(self.delta_time)
         self.input.update()
+        self.player.update(self.delta_time,self.entities)
+        for entity in self.entities:
+            entity.update() 
+
+        #Quit;
         if self.input.is_pressed(pygame.K_ESCAPE):
             self.running = False
 
@@ -33,6 +68,8 @@ class Main:
     def draw(self) -> None:
         self.window.get_surface().fill((70, 85, 99))
         self.player.draw()
+        for entity in self.entities:
+            entity.draw() 
         self.window.flip()
        
 

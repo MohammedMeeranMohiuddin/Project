@@ -1,4 +1,4 @@
-import pygame
+import pygame  # pyright: ignore[reportMissingImports]
 
 
 class Main:
@@ -15,7 +15,9 @@ class Main:
         while self.running:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
-                    pygame.QUIT()
+                    self.running = False
+                    pygame.quit()
+
 
 game = Main()
 game.run()

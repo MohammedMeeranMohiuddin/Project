@@ -1,59 +1,58 @@
 
-# ==============================
-# Build directories
-# ==============================
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
 
-/build/
-/out/
-/cmake-build-*/
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
 
-# ==============================
-# vcpkg
-# ==============================
+# Python packaging
+build/
+dist/
+*.egg-info/
+.eggs/
 
-/vcpkg_installed/
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
 
-# ==============================
-# CMake local configuration
-# ==============================
+# Type checking and linting
+.mypy_cache/
+.pyright/
+.ruff_cache/
 
-/CMakeUserPresets.json
-CMakeFiles/
-CMakeCache.txt
-cmake_install.cmake
-compile_commands.json
-
-# ==============================
-# IDE files
-# ==============================
-
-# CLion / JetBrains
-.idea/
-
-# Visual Studio Code
-.vscode/
-
-# Visual Studio
+# IDEs and editors
 .vs/
+.vscode/
+.idea/
+*.sublime-workspace
+.idea/
+*.iml
+.idea_modules/
+out/
 
-# ==============================
-# Compiled binaries and objects
-# ==============================
+# JetBrains local history
+.localhistory/
 
-*.o
-*.obj
-*.a
-*.lib
-*.so
-*.dylib
-*.dll
-*.exe
-
-# ==============================
-# Operating systems
-# ==============================
-
+# OS files
 .DS_Store
 Thumbs.db
+Desktop.ini
 
-/vcpkg/
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Game-generated files
+*.sav
+*.autosave
+```
+ 

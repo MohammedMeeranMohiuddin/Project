@@ -13,7 +13,7 @@ class Main:
             "width" : 800,
             "height" : 600
         }
-        self.window = pygame.Window("NexCore v0.1",(self.window_attr["width"], self.window_attr["height"]),)
+        self.window = pygame.Window("NexCore v0.5",(self.window_attr["width"], self.window_attr["height"]),)
         self.running = True
         self.clock = pygame.time.Clock()
 

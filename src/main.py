@@ -13,11 +13,15 @@ class Main:
         self.window_settings = {
             "width" : 800,
             "height" : 600,
-            "fps" : 60
+            "fps" : 60,
+            "version" : "v0.5.8"
         }
-        self.window = pygame.Window("NexCore v0.5.6",(self.window_settings["width"], self.window_settings["height"]),)
+        self.window = pygame.Window(f"Nexcore : {self.window_settings["version"]}",(self.window_settings["width"], self.window_settings["height"]),)
         self.running = True
         self.clock = pygame.time.Clock()
+
+        #States;
+        self.state = "menu"
 
         #Input
         self.input = InputHandler()
@@ -27,6 +31,20 @@ class Main:
 
         #Debug;
         self.is_debugging = False
+
+
+        #Fonts.
+        self.font = pygame.font.SysFont("arial" , 56 , False , True)
+        self.pause_text = self.font.render("Paused",True,(255,255,255))
+        self.font_rect = self.pause_text.get_rect()
+        self.font_rect.center = (400,300)
+
+        #Pause Overlay(Temp);
+        self.pause_overlay = pygame.Surface((self.window_settings["width"],self.window_settings["height"]))
+        self.pause_overlay_rect = self.pause_overlay.get_rect()
+        self.pause_overlay_rect.center = (400,300)
+        self.pause_overlay.fill((0,0,0))
+        self.pause_overlay.set_alpha(100)
 
         # NexCore Test Room
         self.entities = []
@@ -59,30 +77,34 @@ class Main:
     def update(self) -> None:
         '''Updates Inputs And Entities'''
 
+
+        self.handle_events()
         self.input.update()
-        self.player.update(self.delta_time,self.entities)
-        for entity in self.entities:
-            entity.update() 
 
-        #Quit;
-        if self.input.is_pressed("escape"):
-            self.running = False
-
-        
+        if self.state == "game":
+            self.player.update(self.delta_time,self.entities)
+            for entity in self.entities:
+                entity.update() 
 
 
     def draw(self) -> None:
         '''Draws The Actual Game Entitles etc.. & Also Draws The Debug Boxes As debug func is integrated in it'''
         self.window.get_surface().fill((70, 85, 99))
+        
 
-        #Draw Entities.
-        self.player.draw()
-        for entity in self.entities:
-            entity.draw() 
+        if self.state == "game" or self.state == "paused":
+            self.player.draw()
+            for entity in self.entities:
+                entity.draw() 
+            
+            #Draw Debug.
+            if self.is_debugging :
+                self.debug()
+        if self.state == "paused":
+            self.window.get_surface().blit(self.pause_overlay,self.pause_overlay_rect)
+            self.window.get_surface().blit(self.pause_text,self.font_rect)
+            
 
-        #Draw Debug.
-        if self.is_debugging :
-            self.debug()
         self.window.flip()
 
 
@@ -94,21 +116,29 @@ class Main:
 
         for entity in self.entities:
             pygame.draw.rect(surface, (255, 255, 0), entity.rect, 2)
+
+    def handle_events(self):
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                self.running = False
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_F1:
+                    self.is_debugging = not self.is_debugging
+                elif event.key == pygame.K_ESCAPE:
+                    self.running = False
+                elif event.key == pygame.K_p and self.state == "menu":
+                    self.state = "game"
+                elif  event.key == pygame.K_p and self.state == "game":
+                    self.state = "paused"
+                elif event.key == pygame.K_p and self.state == "paused":
+                    self.state = "game"
             
 
     def run(self) -> None:
         '''Runs The Game As It Is The Main Func To Run The Game'''
 
         while self.running:
-            self.delta_time = self.clock.tick(self.window_settings["fps"])/1000
-            for event in pygame.event.get():
-                if event.type == pygame.QUIT:
-                    self.running = False
-                if event.type == pygame.KEYDOWN:
-                    if event.key == pygame.K_F1:
-                        self.is_debugging = not self.is_debugging
-                    else:
-                        pass
+            self.delta_time = self.clock.tick(self.window_settings["fps"]) / 1000 
 
             #Update;
             self.update()

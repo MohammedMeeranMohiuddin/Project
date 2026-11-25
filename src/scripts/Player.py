@@ -18,13 +18,13 @@ class Player:
 
         self.movement = pygame.Vector2(0, 0)
 
-        if self.Input.is_pressed(pygame.K_w):
+        if self.Input.is_pressed("W"):
             self.movement.y -= 1
-        if self.Input.is_pressed(pygame.K_s):
+        if self.Input.is_pressed("S"):
             self.movement.y += 1
-        if self.Input.is_pressed(pygame.K_a):
+        if self.Input.is_pressed("A"):
             self.movement.x -= 1
-        if self.Input.is_pressed(pygame.K_d):
+        if self.Input.is_pressed("D"):
             self.movement.x += 1
         if self.movement.length() > 0:
             self.movement = self.movement.normalize()

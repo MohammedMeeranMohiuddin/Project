@@ -9,4 +9,8 @@ class InputHandler:
         self.keys_pressed = pygame.key.get_pressed()
 
     def is_pressed(self, key) -> bool:
-        return self.keys_pressed[key]
+        if len(key) > 1:
+            key = f"K_{key.upper()}"
+        else:
+            key = f"K_{key.lower()}"
+        return self.keys_pressed[getattr(pygame,key)]

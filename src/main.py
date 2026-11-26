@@ -1,5 +1,6 @@
 import pygame
 
+from scripts.Button import Button
 from scripts.Entity import Entity
 from scripts.Input import InputHandler
 from scripts.Player import Player
@@ -16,7 +17,7 @@ class Main:
             "fps" : 60,
             "version" : "v0.5.8"
         }
-        self.window = pygame.Window(f"Nexcore : {self.window_settings["version"]}",(self.window_settings["width"], self.window_settings["height"]),)
+        self.window = pygame.Window(f"Nexcore : {self.window_settings["version"]}",(self.window_settings["width"], self.window_settings["height"]),resizable=True)
         self.running = True
         self.clock = pygame.time.Clock()
 
@@ -28,6 +29,9 @@ class Main:
 
         #Player;
         self.player = Player(self.window,self.input)
+
+        #Button:
+        self.button = Button(self.window,(400,300))
 
         #Debug;
         self.is_debugging = False
@@ -80,6 +84,7 @@ class Main:
 
         self.handle_events()
         self.input.update()
+        self.button.update(self.mouse_pos,self.mouse_inputs)
 
         if self.state == "game":
             self.player.update(self.delta_time,self.entities)
@@ -90,6 +95,9 @@ class Main:
     def draw(self) -> None:
         '''Draws The Actual Game Entitles etc.. & Also Draws The Debug Boxes As debug func is integrated in it'''
         self.window.get_surface().fill((70, 85, 99))
+
+        if self.state == "menu":
+            self.button.draw()
         
 
         if self.state == "game" or self.state == "paused":
@@ -139,6 +147,8 @@ class Main:
 
         while self.running:
             self.delta_time = self.clock.tick(self.window_settings["fps"]) / 1000 
+            self.mouse_pos = pygame.mouse.get_pos()
+            self.mouse_inputs = pygame.mouse.get_pressed()
 
             #Update;
             self.update()

@@ -31,7 +31,14 @@ class Main:
         self.player = Player(self.window,self.input)
 
         #Button:
-        self.button = Button(self.window,(400,300))
+        self.Buttons = []
+        self.play = Button(self.window,(128,250),'Play')
+        self.settings = Button(self.window,(128,350), 'Settings')
+        self.quit = Button(self.window,(128,450),'Quit')
+        self.Buttons.append(self.play)
+        self.Buttons.append(self.settings)
+        self.Buttons.append(self.quit)
+
 
         #Debug;
         self.is_debugging = False
@@ -84,8 +91,25 @@ class Main:
 
         self.handle_events()
         self.input.update()
-        self.button.update(self.mouse_pos,self.mouse_inputs)
+        if self.state == "menu":
+            for button in self.Buttons:
+                if button.update(self.mouse_pos, self.mouse_inputs):
 
+                    if button == self.play:
+                        self.state = "game"
+
+                    elif button == self.settings:
+                        self.state = "settings"
+
+                    elif button == self.quit:
+                        self.running = False
+
+        if self.state == 'settings':
+            if self.quit.update(self.mouse_pos,self.mouse_inputs):
+                self.running = False
+            else : 
+                pass
+            
         if self.state == "game":
             self.player.update(self.delta_time,self.entities)
             for entity in self.entities:
@@ -97,13 +121,17 @@ class Main:
         self.window.get_surface().fill((70, 85, 99))
 
         if self.state == "menu":
-            self.button.draw()
+            for button in self.Buttons:
+                button.draw()
         
 
         if self.state == "game" or self.state == "paused":
             self.player.draw()
             for entity in self.entities:
                 entity.draw() 
+
+        if self.state == 'settings':
+            self.quit.draw()
             
             #Draw Debug.
             if self.is_debugging :

@@ -30,7 +30,6 @@ class Button:
         self.text_rect.center = self.rect.center
 
 
-        
     def draw(self):
         if self.is_pressed:
             self.window.blit(self.pressed, self.rect)

@@ -7,6 +7,7 @@ class ChoiceButton:
     def __init__(self, window, button_names:list) -> None:
         self.window = window
         self.img = pygame.Surface((680,600))
+        self.img.fill('cyan')
         self.rect = self.img.get_rect()
         self.rect.center = (600,300)
 
@@ -23,8 +24,6 @@ class ChoiceButton:
         for x,button in enumerate(self.buttons):
             button.rect.center = (self.rect.centerx - 50,50 + x * 70)
             button.text_rect.center = (self.rect.centerx - 50,50 + x * 70)
-
-
 
     def draw(self):
         self.window.get_surface().blit(self.img,self.rect)

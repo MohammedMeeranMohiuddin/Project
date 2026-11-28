@@ -33,11 +33,7 @@ class Main:
         self.settings_state = Settings(self.window,self.window_settings,Button,ChoiceButton)
 
         #Input
-        self.input = InputHandler()
-
-        #Test choice button.
-        id = ['30','60','90','120','144','240']
-        self.choice = ChoiceButton(self.window,id)
+        self.input = InputHandler()   
 
         #Debug;
         self.is_debugging = False
@@ -66,10 +62,10 @@ class Main:
             self.game_state.update(self.input,self.delta_time,events)
 
         elif self.state == 'settings':
-            self.choice.update(self.mouse_pos,self.mouse_inputs)
-
             if self.settings_state.update(self.mouse_pos,self.mouse_inputs) == 'menu':
                 self.state = 'menu'
+            else:
+                self.state = 'settings'
 
 
     def draw(self) -> None:
@@ -84,7 +80,6 @@ class Main:
 
         if self.state == 'settings':
             self.settings_state.draw()
-            self.choice.draw()
             
         self.window.flip()
 

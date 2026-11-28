@@ -3,6 +3,9 @@ class Settings:
         self.window = window
         self.window_settings = window_settings
 
+        #States.
+        self.state = 'fps' # States = FPS , Controls , Resolution , Graphics
+
         self.buttons = []
         self.fps = Button(self.window,(128,100),f'FPS:{self.window_settings['fps']}')
         self.controls = Button(self.window,(128,160),'Controls')
@@ -17,20 +20,66 @@ class Settings:
         self.buttons.append(self.graphics)
         self.buttons.append(self.done)
 
+        #Choices For Buttons
+        self.fps_choices = ['30','60','90','120','144','240']
+        self.controls_choices = ['Coming','Soon','...']
+        self.resolution_choices = [
+            '800 x 600',
+            '1280 x 720',
+            '1366 x 768',
+            '1920 x 1080',
+            '2560 x 1440',
+            '2560 x 1600',
+            '3840 x 2160',
+        ]
+        self.graphics_choices = ['Potato','Low','Medium','Standard','Ultra','Max']
+
+
+        #Choice Buttons
+        self.fps_choice = ChoiceButton(self.window,self.fps_choices)
+        self.controls_choice = ChoiceButton(self.window,self.controls_choices)
+        self.resolution_choice = ChoiceButton(self.window,self.resolution_choices)
+        self.graphics_choice = ChoiceButton(self.window,self.graphics_choices)
+
+
     def update(self,mouse_pos,mouse_inputs):
         for button in self.buttons:
             if button.update(mouse_pos,mouse_inputs):
                 if button == self.fps:
-                    print('fps button')
+                    self.state = 'fps'
                 elif button == self.controls:
-                     print('controls')
+                    self.state = 'controls'
                 elif button == self.resolution:
-                    print('resolution button')
+                    self.state = 'resolution'
                 elif button == self.graphics:
-                    print('graphics button')
+                    self.state = 'graphics'
                 elif button == self.done:
                     return 'menu'
+        if self.state == 'fps':
+            self.fps_choice.update(mouse_pos,mouse_inputs)
+        
+        elif self.state == 'controls':
+            self.controls_choice.update(mouse_pos,mouse_inputs)
+        
+        elif self.state == 'resolution':
+            self.resolution_choice.update(mouse_pos,mouse_inputs)
+        
+        elif self.state == 'graphics':
+            self.graphics_choice.update(mouse_pos,mouse_inputs)
 
     def draw(self):
         for button in self.buttons:
             button.draw()
+            
+        if self.state == 'fps':
+            self.fps_choice.draw()
+
+        elif self.state == 'controls':
+            self.controls_choice.draw()
+
+        elif self.state == 'resolution':
+            self.resolution_choice.draw()
+
+        elif self.state == 'graphics':
+            self.graphics_choice.draw()
+        

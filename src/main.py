@@ -19,7 +19,7 @@ class Main:
             "width" : 800,
             "height" : 600,
             "fps" : 60,
-            "version" : "v0.5.8"
+            "version" : "v0.6.0"
         }
         self.window = pygame.Window(f"Nexcore : {self.window_settings["version"]}",(self.window_settings["width"], self.window_settings["height"]),resizable=True)
         self.running = True
@@ -34,9 +34,6 @@ class Main:
 
         #Input
         self.input = InputHandler()   
-
-        #Debug;
-        self.is_debugging = False
 
         #Fonts.
         self.font = pygame.font.SysFont("arial" , 56 , False , True)
@@ -75,7 +72,7 @@ class Main:
         if self.state == "menu":
             self.menu_state.draw()
 
-        if self.state == "game" or self.state == "paused":
+        if self.state == "game" :
             self.game_state.draw()
 
         if self.state == 'settings':
@@ -89,11 +86,6 @@ class Main:
         for event in events:
             if event.type == pygame.QUIT:
                 self.running = False
-            if event.type == pygame.KEYDOWN:
-                if event.key == pygame.K_F1:
-                    self.is_debugging = not self.is_debugging
-                elif event.key == pygame.K_ESCAPE:
-                    self.running = False
         return events
     
                 

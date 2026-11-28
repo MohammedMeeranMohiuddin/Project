@@ -22,8 +22,8 @@ class Button:
 
         #Text;
         size = 50
-        if len(text) >= 11:
-            size = 40
+        if len(text) >= 10:
+            size = 45
         self.font = pygame.font.SysFont('Arial',size,True,False)
         self.text = self.font.render(text,True,(255,255,255))
         self.text_rect = self.text.get_rect()

@@ -2,9 +2,9 @@ import pygame
 
 
 class Player:
-    def __init__(self,window,input):
+    def __init__(self,window):
         self.window = window
-        self.Input = input
+        self.Input = None
         self.position = pygame.Vector2(0,0)
         self.movement = pygame.Vector2(0,0)
         self.height = 64
@@ -14,7 +14,8 @@ class Player:
         self.rect = self.sprite.get_rect()
         self.sprite.fill((255,0,0))
 
-    def update(self, delta_time,entities):
+    def update(self, input ,  delta_time,entities):
+        self.Input = input
 
         self.movement = pygame.Vector2(0, 0)
 

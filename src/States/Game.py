@@ -10,6 +10,9 @@ class Game:
         #state:
         self.state = 'playing' # states = Playing & Paused
 
+        #Debug
+        self.debugging = False
+
         #Player;
         self.player = Player(self.window)
 
@@ -69,6 +72,8 @@ class Game:
             surface = self.window.get_surface()
             surface.blit(self.pause_overlay,self.pause_overlay_rect)
             surface.blit(self.pause_text,self.font_rect)
+        if self.debugging:
+            self.debug()
 
     def handle_events(self, events):
         for event in events:
@@ -78,5 +83,14 @@ class Game:
                         self.state = 'paused'
                     else:
                         self.state = 'playing'
-                else:
-                    pass
+                elif event.key == pygame.K_F2:
+                    if self.debugging == False:
+                        self.debugging = True
+                    else:
+                        self.debugging = False
+
+    def debug(self):
+        window = self.window.get_surface()
+        pygame.draw.rect(window,(0,0,255),self.player.rect,2)
+        for entity in self.entities:
+            pygame.draw.rect(window,(0,0,255),entity.rect,2)

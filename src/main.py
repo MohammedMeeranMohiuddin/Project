@@ -30,7 +30,7 @@ class Main:
 
         self.game_state = Game(self.window,self.window_settings,Player,Entity)
         self.menu_state = Menu(Button,self.window)
-        self.settings_state = Settings(self.window,self.window_settings,Button)
+        self.settings_state = Settings(self.window,self.window_settings,Button,ChoiceButton)
 
         #Input
         self.input = InputHandler()
@@ -42,7 +42,6 @@ class Main:
         #Debug;
         self.is_debugging = False
 
-
         #Fonts.
         self.font = pygame.font.SysFont("arial" , 56 , False , True)
         
@@ -53,17 +52,24 @@ class Main:
         self.input.update()
         if self.state == 'menu':
             result = self.menu_state.update(self.mouse_pos,self.mouse_inputs)
+
             if result == 'play':
                 self.state = 'game'
+                
             elif result == 'settings':
                 self.state = 'settings'
+
             elif result == 'quit':
                 self.running = False
+
         elif self.state == 'game':
             self.game_state.update(self.input,self.delta_time,events)
+
         elif self.state == 'settings':
-            self.settings_state.update(self.mouse_pos,self.mouse_inputs)
             self.choice.update(self.mouse_pos,self.mouse_inputs)
+
+            if self.settings_state.update(self.mouse_pos,self.mouse_inputs) == 'menu':
+                self.state = 'menu'
 
 
     def draw(self) -> None:
@@ -80,14 +86,8 @@ class Main:
             self.settings_state.draw()
             self.choice.draw()
             
-            #Draw Debug.
-            if self.is_debugging :
-                self.debug()
-
         self.window.flip()
 
-    def debug(self):
-        pass
 
     def handle_events(self):
         events = pygame.event.get()
@@ -100,6 +100,7 @@ class Main:
                 elif event.key == pygame.K_ESCAPE:
                     self.running = False
         return events
+    
                 
     def run(self) -> None:
         '''Runs The Game As It Is The Main Func To Run The Game'''

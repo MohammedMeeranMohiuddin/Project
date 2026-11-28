@@ -1,5 +1,5 @@
 class Settings:
-    def __init__(self,window,window_settings,Button) -> None:
+    def __init__(self,window,window_settings,Button,ChoiceButton) -> None:
         self.window = window
         self.window_settings = window_settings
 

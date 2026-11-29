@@ -6,24 +6,28 @@ from Scripts.Button import Button
 class ChoiceButton:
     def __init__(self, window, button_names:list) -> None:
         self.window = window
-        self.img = pygame.Surface((680,600))
+        self.img = pygame.Surface((580,600))
         self.img.fill('cyan')
         self.rect = self.img.get_rect()
         self.rect.center = (600,300)
 
         #Buttons        
         self.buttons = []
-        self.button_pos = []
-        for pos in range(len(button_names)):
-            self.button_pos.append((self.rect.centerx, 150 + pos * 90))
 
-        for i, button_name in enumerate(button_names):
-            self.buttons.append(
-                Button(self.window, self.button_pos[i], button_name))
+        for button_name in button_names:
+            button = Button(self.window, (self.rect.centerx, self.rect.centery), button_name)
+            self.buttons.append(button)
 
-        for x,button in enumerate(self.buttons):
-            button.rect.center = (self.rect.centerx - 50,50 + x * 70)
-            button.text_rect.center = (self.rect.centerx - 50,50 + x * 70)
+        spacing = 10
+        if self.buttons:
+            button_height = self.buttons[0].rect.height
+            group_height = len(self.buttons) * button_height + (len(self.buttons) - 1) * spacing
+            first_y = self.rect.centery - group_height // 2 + button_height // 2
+
+            for i, button in enumerate(self.buttons):
+                position = (self.rect.centerx, first_y + i * (button_height + spacing))
+                button.rect.center = position
+                button.text_rect.center = position
 
     def draw(self):
         self.window.get_surface().blit(self.img,self.rect)

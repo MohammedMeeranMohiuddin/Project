@@ -28,7 +28,7 @@ class Main:
         #States;
         self.state = "menu" # States = Menu,Play,Settings
 
-        self.game_state = Game(self.window,self.window_settings,Player,Entity)
+        self.game_state = Game(self.window,self.window_settings,Button,Player,Entity)
         self.menu_state = Menu(Button,self.window)
         self.settings_state = Settings(self.window,self.window_settings,Button,ChoiceButton)
 
@@ -56,8 +56,8 @@ class Main:
                 self.running = False
 
         elif self.state == 'game':
-            self.game_state.update(self.input,self.delta_time,events)
-
+            if self.game_state.update(self.input,self.mouse_pos,self.mouse_inputs,self.delta_time,events) == 'menu':
+                self.state = 'menu'
         elif self.state == 'settings':
             if self.settings_state.update(self.mouse_pos,self.mouse_inputs) == 'menu':
                 self.state = 'menu'

@@ -7,11 +7,11 @@ class Settings:
         self.state = 'fps' # States = FPS , Controls , Resolution , Graphics
 
         self.buttons = []
-        self.fps = Button(self.window,(128,100),f'FPS:{self.window_settings['fps']}')
-        self.controls = Button(self.window,(128,160),'Controls')
-        self.resolution = Button(self.window,(128,220),'Resolution')
-        self.graphics = Button (self.window,(128,280),'Graphics')
-        self.done = Button(self.window,(128,340),'Done!')
+        self.fps = Button(self.window,(160,100),f'FPS:{self.window_settings['fps']}')
+        self.controls = Button(self.window,(160,200),'Controls')
+        self.resolution = Button(self.window,(160,300),'Resolution')
+        self.graphics = Button (self.window,(160,400),'Graphics')
+        self.done = Button(self.window,(160,500),'Done!')
 
         #Append To List
         self.buttons.append(self.fps)

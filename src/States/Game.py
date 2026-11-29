@@ -2,7 +2,7 @@ import pygame
 
 
 class Game:
-    def __init__(self,window,window_settings,Player,Entity) -> None:
+    def __init__(self,window,window_settings,Button,Player,Entity) -> None:
         self.window = window
         self.window_settings = window_settings
         self.font = pygame.font.SysFont("arial" , 56 , False , True)
@@ -15,10 +15,6 @@ class Game:
 
         #Player;
         self.player = Player(self.window)
-
-        self.pause_text = self.font.render("Paused",True,(255,255,255))
-        self.font_rect = self.pause_text.get_rect()
-        self.font_rect.center = (400,300)
         
         #Pause Overlay(Temp);
         self.pause_overlay = pygame.Surface((self.window_settings["width"],self.window_settings["height"]))
@@ -26,6 +22,17 @@ class Game:
         self.pause_overlay_rect.center = (400,300)
         self.pause_overlay.fill((0,0,0))
         self.pause_overlay.set_alpha(100)
+
+        #Pause Menu Buttons
+        self.buttons = []
+        self.resume = Button(self.window,(400,200),'Resume')
+        self.save = Button(self.window,(400,300),'Save')
+        self.back = Button(self.window,(400,400),'Back To Menu')
+
+        #Append
+        self.buttons.append(self.resume)
+        self.buttons.append(self.save)
+        self.buttons.append(self.back)
 
         # NexCore Test Room
         self.entities = []
@@ -55,13 +62,21 @@ class Game:
             )
         
 
-    def update(self, input, dt, events):
+    def update(self, input, mouse_pos, mouse_inputs, dt, events):
         self.handle_events(events)
         if self.state == 'playing':
             self.player.update(input,dt,self.entities)
             for entity in self.entities:
                 entity.update()
-
+        if self.state == 'paused':
+            for button in self.buttons:
+                if button.update(mouse_pos,mouse_inputs):
+                    if button == self.resume:
+                        self.state = 'playing'
+                    elif button == self.back:
+                        return 'menu'
+                    elif button == self.save:
+                        print("Saved!")
 
 
     def draw(self):
@@ -71,7 +86,8 @@ class Game:
         if self.state == 'paused':
             surface = self.window.get_surface()
             surface.blit(self.pause_overlay,self.pause_overlay_rect)
-            surface.blit(self.pause_text,self.font_rect)
+            for button in self.buttons:
+                button.draw()
         if self.debugging:
             self.debug()
 

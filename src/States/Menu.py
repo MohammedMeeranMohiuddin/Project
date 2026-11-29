@@ -1,11 +1,25 @@
+import pygame
+
+
 class Menu:
     def __init__(self,Button,window) -> None:
         self.window = window
+
+        base = 'Assets/'
+
+        #Load Logo
+        self.logo = pygame.image.load(f'{base}Logo.png')
+        self.logo_rect = self.logo.get_rect().center = (-10,10)
+
+        #Load BG.
+        self.bg = pygame.image.load(f'{base}BackGround.png')
+        self.bg_rect = self.bg.get_rect().center = (-100,-200)
+
         #Menu Buttons:
         self.buttons = []
-        self.play = Button(self.window,(128,250),'Play')
-        self.settings = Button(self.window,(128,350), 'Settings')
-        self.quit = Button(self.window,(128,450),'Quit')
+        self.play = Button(self.window,(160,200),'Play')
+        self.settings = Button(self.window,(160,300), 'Settings')
+        self.quit = Button(self.window,(160,400),'Quit')
         
         #Append To List
         self.buttons.append(self.play)
@@ -24,5 +38,7 @@ class Menu:
                     
 
     def draw(self):
+        self.window.get_surface().blit(self.bg,self.bg_rect)
+        self.window.get_surface().blit(self.logo,self.logo_rect)
         for button in self.buttons:
             button.draw()

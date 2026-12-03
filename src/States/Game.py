@@ -25,9 +25,9 @@ class Game:
 
         #Pause Menu Buttons
         self.buttons = []
-        self.resume = Button(self.window,(400,200),'Resume')
-        self.save = Button(self.window,(400,300),'Save')
-        self.back = Button(self.window,(400,400),'Back To Menu')
+        self.resume = Button(self.window,(400,200),'center','Resume')
+        self.save = Button(self.window,(400,300),'center','Save')
+        self.back = Button(self.window,(400,400),'center','Back To Menu')
 
         #Append
         self.buttons.append(self.resume)

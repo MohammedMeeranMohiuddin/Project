@@ -6,7 +6,7 @@ from Scripts.Button import Button
 class ChoiceButton:
     def __init__(self, window, button_names:list) -> None:
         self.window = window
-        self.img = pygame.Surface((580,600))
+        self.img = pygame.Surface((570,600))
         self.img.fill('cyan')
         self.rect = self.img.get_rect()
         self.rect.center = (600,300)
@@ -15,7 +15,7 @@ class ChoiceButton:
         self.buttons = []
 
         for button_name in button_names:
-            button = Button(self.window, (self.rect.centerx, self.rect.centery), button_name)
+            button = Button(self.window, (self.rect.centerx, self.rect.centery),'', button_name)
             self.buttons.append(button)
 
         spacing = 10

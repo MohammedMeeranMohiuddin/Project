@@ -2,7 +2,7 @@ import pygame
 
 
 class Button:
-    def __init__(self, window , position , text = "Button") -> None:
+    def __init__(self, window , position ,pos_place = 'topleft', text = "Button") -> None:
         self.window = window.get_surface()
 
         base_path = 'Assets/Button_States/'
@@ -16,7 +16,11 @@ class Button:
             'disabled' : pygame.image.load(f'{base_path}Disabled.png')
         }
         self.rect = self.state[self.button_state].get_rect() 
-        self.rect.center = position
+        if pos_place == 'center':
+            self.rect.center = position
+        else: 
+            self.rect.topleft = position
+        
 
         #bools
         self.is_hovering = False

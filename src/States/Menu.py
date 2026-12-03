@@ -17,9 +17,10 @@ class Menu:
 
         #Menu Buttons:
         self.buttons = []
-        self.play = Button(self.window,(160,200),'Play')
-        self.settings = Button(self.window,(160,300), 'Settings')
-        self.quit = Button(self.window,(160,400),'Quit')
+        button_x = 0
+        self.play = Button(self.window,(button_x,200),'','Play')
+        self.settings = Button(self.window,(button_x,300),'', 'Settings')
+        self.quit = Button(self.window,(button_x,400),'','Quit')
         
         #Append To List
         self.buttons.append(self.play)
@@ -39,6 +40,6 @@ class Menu:
 
     def draw(self):
         self.window.get_surface().blit(self.bg,self.bg_rect)
-        self.window.get_surface().blit(self.logo,self.logo_rect)
+        #self.window.get_surface().blit(self.logo,self.logo_rect)
         for button in self.buttons:
             button.draw()

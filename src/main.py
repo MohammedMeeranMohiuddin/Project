@@ -59,7 +59,7 @@ class Main:
             if self.game_state.update(self.input,self.mouse_pos,self.mouse_inputs,self.delta_time,events) == 'menu':
                 self.state = 'menu'
         elif self.state == 'settings':
-            if self.settings_state.update(self.mouse_pos,self.mouse_inputs) == 'menu':
+            if self.settings_state.update(events,self.mouse_pos,self.mouse_inputs) == 'menu':
                 self.state = 'menu'
             else:
                 self.state = 'settings'

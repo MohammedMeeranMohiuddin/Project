@@ -1,40 +1,41 @@
 import pygame
 
-from Scripts.Button import Button
+from Scripts.Button import ArrowButton, Button
 
 
 class Selector:
-    def __init__(self, window, button_names:list) -> None:
+    def __init__(self, window, name, pos_x, pos_y, button_options:list) -> None:
         self.window = window
-        self.img = pygame.Surface((570,600))
-        self.img.fill('cyan')
-        self.rect = self.img.get_rect()
-        self.rect.center = (600,300)
+
+        self.button_options = button_options
+        self.index = 0
 
         #Buttons        
-        self.buttons = []
+        self.button = Button(self.window,(pos_x,pos_y),'center',self.button_options[self.index])
+        self.arrow_button_left = ArrowButton(self.window,(self.button.rect.left - 36,pos_y),'left')
+        self.arrow_button_right = ArrowButton(self.window,(self.button.rect.right + 36,pos_y),'right')
 
-        for button_name in button_names:
-            button = Button(self.window, (self.rect.centerx, self.rect.centery),'', button_name)
-            self.buttons.append(button)
+        #Text
+        font_base = 'Assets/Fonts'
+        self.font = pygame.font.Font(f'{font_base}/Inter.ttf',24)
+        self.text = self.font.render(f'{name.upper()} : ',True,(154, 164, 178))
+        self.text_rect = self.text.get_rect(midright=(pos_x - 240, pos_y))
 
-        spacing = 10
-        if self.buttons:
-            button_height = self.buttons[0].rect.height
-            group_height = len(self.buttons) * button_height + (len(self.buttons) - 1) * spacing
-            first_y = self.rect.centery - group_height // 2 + button_height // 2
-
-            for i, button in enumerate(self.buttons):
-                position = (self.rect.centerx, first_y + i * (button_height + spacing))
-                button.rect.center = position
-                button.text_rect.center = position
 
     def draw(self):
-        self.window.get_surface().blit(self.img,self.rect)
-        for button in self.buttons:
-            button.draw()
+        window = self.window.get_surface()
 
+        window.blit(self.text,self.text_rect)
+        self.button.draw()
+        self.arrow_button_left.draw()
+        self.arrow_button_right.draw()
+        
     def update(self,mouse_pos,mouse_inputs):
-        for button in self.buttons:
-            button.update(mouse_pos,mouse_inputs)
-    
+        if self.arrow_button_left.update(mouse_pos,mouse_inputs) and self.index != 0:
+            self.index -= 1
+            self.button.change_text(self.button_options[self.index])
+
+        if self.arrow_button_right.update(mouse_pos,mouse_inputs) and self.index < len(self.button_options) - 1:
+            self.index += 1
+            self.button.change_text(self.button_options[self.index])
+        

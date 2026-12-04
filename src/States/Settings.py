@@ -1,24 +1,33 @@
+import pygame
+
+
 class Settings:
     def __init__(self,window,window_settings,Button,ChoiceButton) -> None:
         self.window = window
         self.window_settings = window_settings
 
+        #Load Font
+        font_base = 'Assets/Fonts'
+        self.font = pygame.font.Font(f'{font_base}/Rajdhani.ttf', size = 40)
+        self.settings_font = self.font.render('Settings',True,(229, 231, 235))
+        self.settings_font_rect = self.settings_font.get_rect().topleft = (40,0)
+
+        #Load Panel
+        self.panel = pygame.image.load('Assets/Panel.png')
+        self.panel_rect = self.panel.get_rect().topleft = (56,30)
+
+        #Load Icon
+        icons_base = 'Assets/Icons'
+        self.icon = pygame.image.load(f'{icons_base}/Settings.png')
+        self.icon_rect = self.icon.get_rect().topleft = (10,10)
+
         #States.
         self.state = 'fps' # States = FPS , Controls , Resolution , Graphics
 
-        self.buttons = []
-        button_x = 0
-        self.fps = Button(self.window,(button_x,100),'',f'FPS:{self.window_settings['fps']}')
-        self.controls = Button(self.window,(button_x,200),'','Controls')
-        self.resolution = Button(self.window,(button_x,300),'','Resolution')
-        self.graphics = Button (self.window,(button_x,400),'','Graphics')
-        self.done = Button(self.window,(button_x,500),'','Done!')
+        self.done = Button(self.window,(0,500),'','Done!')
 
         #Append To List
-        self.buttons.append(self.fps)
-        self.buttons.append(self.controls)
-        self.buttons.append(self.resolution)
-        self.buttons.append(self.graphics)
+        self.buttons = []
         self.buttons.append(self.done)
 
         #Choices For Buttons
@@ -46,41 +55,15 @@ class Settings:
     def update(self,mouse_pos,mouse_inputs):
         for button in self.buttons:
             if button.update(mouse_pos,mouse_inputs):
-                if button == self.fps:
-                    self.state = 'fps'
-                elif button == self.controls:
-                    self.state = 'controls'
-                elif button == self.resolution:
-                    self.state = 'resolution'
-                elif button == self.graphics:
-                    self.state = 'graphics'
-                elif button == self.done:
+                if button == self.done:
                     return 'menu'
-        if self.state == 'fps':
-            self.fps_choice.update(mouse_pos,mouse_inputs)
-        
-        elif self.state == 'controls':
-            self.controls_choice.update(mouse_pos,mouse_inputs)
-        
-        elif self.state == 'resolution':
-            self.resolution_choice.update(mouse_pos,mouse_inputs)
-        
-        elif self.state == 'graphics':
-            self.graphics_choice.update(mouse_pos,mouse_inputs)
+            else :
+                pass
 
     def draw(self):
-        for button in self.buttons:
-            button.draw()
-            
-        if self.state == 'fps':
-            self.fps_choice.draw()
-
-        elif self.state == 'controls':
-            self.controls_choice.draw()
-
-        elif self.state == 'resolution':
-            self.resolution_choice.draw()
-
-        elif self.state == 'graphics':
-            self.graphics_choice.draw()
+        window = self.window.get_surface()
+        window.blit(self.panel,self.panel_rect)
+        window.blit(self.settings_font,self.settings_font_rect)
+        window.blit(self.icon,self.icon_rect)
         
+            

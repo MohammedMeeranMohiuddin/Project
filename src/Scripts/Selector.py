@@ -3,7 +3,7 @@ import pygame
 from Scripts.Button import Button
 
 
-class ChoiceButton:
+class Selector:
     def __init__(self, window, button_names:list) -> None:
         self.window = window
         self.img = pygame.Surface((570,600))

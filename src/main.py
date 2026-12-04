@@ -1,10 +1,10 @@
 import pygame
 
 from Scripts.Button import Button
-from Scripts.ChoiceButton import ChoiceButton
 from Scripts.Entity import Entity
 from Scripts.Input import InputHandler
 from Scripts.Player import Player
+from Scripts.Selector import Selector
 from States.Game import Game
 from States.Menu import Menu
 from States.Settings import Settings
@@ -30,7 +30,7 @@ class Main:
 
         self.game_state = Game(self.window,self.window_settings,Button,Player,Entity)
         self.menu_state = Menu(Button,self.window)
-        self.settings_state = Settings(self.window,self.window_settings,Button,ChoiceButton)
+        self.settings_state = Settings(self.window,self.window_settings,Button,Selector)
 
         #Input
         self.input = InputHandler()   

@@ -1,6 +1,7 @@
 import pygame
 
 from Scripts.Button import ArrowButton, Button
+from Scripts.AssetPaths import asset_path
 
 
 class Selector:
@@ -16,8 +17,7 @@ class Selector:
         self.arrow_button_right = ArrowButton(self.window,(self.button.rect.right + 36,pos_y),'right')
 
         #Text
-        font_base = 'Assets/Fonts'
-        self.font = pygame.font.Font(f'{font_base}/Inter.ttf',24)
+        self.font = pygame.font.Font(asset_path('font', 'Inter.ttf'),24)
         self.text = self.font.render(f'{name.upper()} : ',True,(154, 164, 178))
         self.text_rect = self.text.get_rect(midright=(pos_x - 240, pos_y))
 

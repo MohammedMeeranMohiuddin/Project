@@ -1,5 +1,7 @@
 import pygame
 
+from Scripts.AssetPaths import asset_path
+
 
 class Settings:
     def __init__(self, window, window_settings, Button, Selector) -> None:
@@ -7,18 +9,16 @@ class Settings:
         self.window_settings = window_settings
 
         # Load Font
-        font_base = 'Assets/Fonts'
-        self.font = pygame.font.Font(f'{font_base}/Rajdhani.ttf', size=40)
+        self.font = pygame.font.Font(asset_path('font', 'Rajdhani.ttf'), size=40)
         self.settings_font = self.font.render('Settings', True, (229, 231, 235))
         self.settings_font_rect = self.settings_font.get_rect(topleft=(202, 40))
 
         # Load Panel
-        self.panel = pygame.image.load('Assets/Panel.png')
+        self.panel = pygame.image.load(asset_path('Panel.png'))
         self.panel_rect = self.panel.get_rect(topleft=(56, 30))
 
         # Load Icon
-        icons_base = 'Assets/Icons'
-        self.icon = pygame.image.load(f'{icons_base}/Settings.png')
+        self.icon = pygame.image.load(asset_path('icons', 'Settings.png'))
         self.icon_rect = self.icon.get_rect(topleft=(165, 44))
 
         # Scroll settings

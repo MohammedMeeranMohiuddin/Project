@@ -1,19 +1,19 @@
 import pygame
 
+from Scripts.AssetPaths import asset_path
+
 
 class Button:
     def __init__(self, window , position ,pos_place = 'topleft', text = "Button") -> None:
         self.window = window.get_surface()
 
-        base_path = 'Assets/Button_States/'
-
         self.button_state = 'normal'
 
         self.state = {
-            'normal' : pygame.image.load(f'{base_path}Normal.png'),
-            'hover' : pygame.image.load(f'{base_path}Hover.png'),
-            'pressed' : pygame.image.load(f'{base_path}Pressed.png'),
-            'disabled' : pygame.image.load(f'{base_path}Disabled.png')
+            'normal' : pygame.image.load(asset_path('button', 'Normal.png')),
+            'hover' : pygame.image.load(asset_path('button', 'Hover.png')),
+            'pressed' : pygame.image.load(asset_path('button', 'Pressed.png')),
+            'disabled' : pygame.image.load(asset_path('button', 'Disabled.png'))
         }
 
         self.rect = self.state[self.button_state].get_rect() 
@@ -109,14 +109,12 @@ class ArrowButton:
     def __init__(self,window,pos,side = 'left') -> None:
         self.window = window.get_surface()
 
-        image_base = 'Assets/Selector'
-
         self.button_state = 'normal'
 
         self.state = {
-            'normal' : pygame.image.load(f'{image_base}/normal_{side}.png'),
-            'hover': pygame.image.load(f'{image_base}/hover_{side}.png'),
-            'pressed' : pygame.image.load(f'{image_base}/pressed_{side}.png'),
+            'normal' : pygame.image.load(asset_path('selector', f'normal_{side}.png')),
+            'hover': pygame.image.load(asset_path('selector', f'hover_{side}.png')),
+            'pressed' : pygame.image.load(asset_path('selector', f'pressed_{side}.png')),
         }
 
         self.rect = self.state[self.button_state].get_rect()

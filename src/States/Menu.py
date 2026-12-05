@@ -1,18 +1,18 @@
 import pygame
 
+from Scripts.AssetPaths import asset_path
+
 
 class Menu:
     def __init__(self,Button,window) -> None:
         self.window = window
 
-        base = 'Assets/'
-
         #Load Logo
-        self.logo = pygame.image.load(f'{base}Logo.png')
+        self.logo = pygame.image.load(asset_path('Logo.png'))
         self.logo_rect = self.logo.get_rect().center = (-10,10)
 
         #Load BG.
-        self.bg = pygame.image.load(f'{base}BackGround.png')
+        self.bg = pygame.image.load(asset_path('BackGround.png'))
         self.bg_rect = self.bg.get_rect().center = (-100,-200)
 
         #Menu Buttons:

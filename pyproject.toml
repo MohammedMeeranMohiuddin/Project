@@ -1,0 +1,20 @@
+[project]
+name = "nexcore"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Meeran", email = "meeranmohi12@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "pygame-ce>=2.5.8",
+    "requests>=2.34.2",
+]
+
+[project.scripts]
+nexcore = "nexcore:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"

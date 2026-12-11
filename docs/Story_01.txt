@@ -1,266 +1,335 @@
-[Screen fades in.]
+# NEXCORE
+## Complete Story & Gameplay Plan
 
-The sound of an old bus engine.
+**Genre:** 2D Top-Down Survival Horror  
+**Part 1 Engine:** Python + pygame-ce  
+**Part 2 Engine:** C++ + SDL3
 
-Rain hits the windows.
+NexCore is a two-part survival horror game. The first part focuses on surviving an abandoned city and reaching the factory. The second part continues inside the factory, where the player must destroy the Core and end the experiment.
 
-The bus travels through a nearly empty city. The protagonist sits beside the window, looking outside.
+---
 
-Abandoned cars. Closed shops. Empty roads.
+# Part 1: NexCore - The Incident
 
-Something doesn't feel right.
+**Main Objective:** Survive the city and reach the factory.
 
-A passenger asks the driver:
+## Background Story
 
-Passenger: "How much longer?"
+A research facility was conducting an experiment involving an advanced energy source known as the Core.
 
-Driver: "Not long. Just stay seated."
+During an experiment, something went wrong. The Core released a combination of radiation-like exposure and an unknown form of energy.
 
-Suddenly, the driver slams the brakes.
+The incident affected the surrounding environment and living organisms. Humans exposed to it began experiencing unusual physical and neurological changes.
 
-[CRASH!]
+The facility lost control of the experiment, and the surrounding city was left in chaos.
 
-A wrecked vehicle blocks the road.
+The protagonist is an ordinary person who has no knowledge of the Core or what happened.
 
-The driver looks ahead and freezes.
+## 1. The Last Bus
 
-Driver: "Everybody out! NOW!"
+The game begins with the protagonist travelling through an almost empty city in an old bus.
 
-Passengers begin rushing out.
+It is raining, and the streets are deserted. Eventually, the bus encounters a wrecked car blocking the road.
 
-The protagonist grabs his backpack and gets off the bus.
+The driver stops and tells the passengers to get out. After everyone leaves, the driver drives away, leaving the protagonist alone.
 
-He looks around.
+The player must explore the surroundings and search for useful supplies.
 
-The driver starts the engine again.
+A distant scream and a car alarm introduce the first signs of danger. The protagonist encounters the first infected.
 
-Protagonist: "Wait! Where are you going?!"
+**Gameplay:**
+- Learn movement and basic controls.
+- Explore the surroundings.
+- Interact with objects.
+- Search for supplies.
+- Experience the first infected encounter.
 
-The bus drives away.
+## 2. Residential District
 
-He's alone.
+The protagonist moves through the residential area looking for shelter.
 
-[A distant scream echoes through the street.]
+The streets contain abandoned vehicles, empty houses and signs of a rushed evacuation.
 
-[Gameplay begins.]
+**Gameplay:**
+- Explore houses and streets.
+- Search vehicles and containers.
+- Collect ammunition and supplies.
+- Fight or avoid infected.
+- Find useful items and access routes.
 
-The protagonist checks his backpack.
+The protagonist eventually finds an abandoned house that can provide temporary shelter.
 
-Inside:
-- A handgun.
-- A small amount of ammunition.
-- A bottle of water.
-- A flashlight.
-He has no idea what's happening.
+## 3. The Abandoned House
 
-He starts walking down the street.
+Inside the house, the protagonist discovers signs of a family that left in a hurry.
 
-A car alarm suddenly goes off.
+There are family photographs, abandoned belongings, an old television and emergency supplies.
 
-Something emerges from behind a vehicle.
+The player searches the house and discovers a radio in the bedroom.
 
-It's a person.
+The radio receives a transmission from Emergency Station 04. The message mentions a facility incident and instructs survivors to follow the northern road and look for emergency signs.
 
-Or at least, it used to be.
+The transmission cuts out before providing further information.
 
-Protagonist: "Hey! Are you alright?"
+**Gameplay:**
+- Explore the house.
+- Search rooms and containers.
+- Collect useful supplies.
+- Find flashlight batteries and medical items.
+- Listen to the emergency transmission.
 
-The figure turns towards him.
+The protagonist now has a destination.
 
-It starts moving closer.
+## 4. The Night
 
-Protagonist: "Stay back!"
+Night falls, and the protagonist decides to stay inside the house.
 
-The creature continues approaching.
+Strange figures can be seen outside. Sounds come from the surrounding streets.
 
-[Gameplay tutorial: Combat]
+The protagonist tries to secure the shelter and survive the night.
 
-The player must defend himself.
+An automated emergency broadcast announces that the emergency response system is no longer operational.
 
-After the encounter, the street becomes quiet again.
+Waiting for rescue is no longer an option.
 
-The protagonist looks at what happened.
+**Gameplay:**
+- Manage flashlight battery.
+- Investigate sounds.
+- Monitor the surroundings.
+- Deal with threats around the house.
+- Prepare to leave.
 
-Protagonist: "What the hell is going on?"
+## 5. Commercial District
 
-He notices a nearby house with its front door slightly open.
+The protagonist continues north and reaches the commercial district.
 
-It's getting dark.
+The area contains abandoned shops, parking areas and vehicles.
 
-He decides to investigate.
+There are more infected, and finding supplies becomes increasingly important.
 
-The protagonist enters the house.
+**Gameplay:**
+- Explore shops and parking areas.
+- Search abandoned vehicles.
+- Collect ammunition and supplies.
+- Fight or avoid infected.
+- Find alternative routes around blocked streets.
 
-He carefully closes the door.
+The player begins discovering more evidence of the evacuation and the scale of the incident.
 
-[Door creaks.]
+## 6. Industrial District
 
-He explores the rooms.
+The protagonist reaches the industrial outskirts of the city.
 
-The house appears to have been abandoned in a hurry.
+Emergency signs point towards the factory. The area contains abandoned equipment, checkpoints and evidence of an emergency evacuation.
 
-A television is still on, showing static.
+The player discovers documents mentioning the Core experiment.
 
-A cup of coffee sits on a table.
+However, the protagonist still doesn't understand what the Core actually is.
 
-Family photographs hang on the wall.
+**Gameplay:**
+- Navigate industrial roads.
+- Search abandoned checkpoints.
+- Discover research documents.
+- Avoid or fight infected.
+- Find a route into the factory.
 
-He searches for anything useful.
+## 7. Part 1 Finale: The Factory
 
-He finds:
-- A few supplies.
-- A spare flashlight battery.
-- A first-aid kit.
-He walks upstairs.
+The protagonist finally reaches the factory.
 
-A bedroom door is open.
+The entrance is damaged, but some emergency systems are still operating.
 
-Inside, there's a radio sitting on a desk.
+Inside, the protagonist discovers abandoned research equipment, locked laboratory sections and records related to the experiment.
 
-He turns it on.
+The player reaches a restricted section of the facility and discovers evidence that something is still operating deeper inside.
 
-Static.
+The final scene reveals a massive structure surrounded by strange energy.
 
-He adjusts the dial.
+The screen fades to black.
 
-Nothing.
+**NEXCORE: THE INCIDENT - PART 1 COMPLETE**
 
-Then...
+---
 
-Radio: "Hello? Can anyone hear me?"
+# Part 2: NexCore - The Final Core
 
-The protagonist stops.
+**Main Objective:** Enter the facility, destroy the Core's power infrastructure and eliminate the Core.
 
-Radio: "This is Emergency Station 04. We are requesting immediate assistance. If anyone is receiving this transmission, please respond."
+Part 2 continues from the factory. The protagonist must explore the research facility and discover how to destroy the Core.
 
-Protagonist: "Hello?! Can you hear me?"
+## 1. Entering the Research Facility
 
-He tries responding.
+The protagonist explores the restricted sections of the factory.
 
-Only static.
+The facility contains laboratories, storage rooms, research equipment and abandoned documents.
 
-Then the radio speaks again.
+**Gameplay:**
+- Explore laboratories.
+- Find access cards and keys.
+- Search storage rooms.
+- Collect ammunition and supplies.
+- Discover research records.
+- Encounter infected inside the facility.
 
-Radio: "The facility... something went wrong... We cannot hold them much longer..."
+The player gradually learns more about the original experiment.
 
-A loud interference noise interrupts the transmission.
+## 2. Altered Scientists
 
-Radio: "Do not let them reach the—"
+The player begins encountering members of the original research team.
 
-The signal disappears.
+These scientists were exposed to the Core incident. Unlike ordinary infected, some have retained their intelligence and knowledge of the facility.
 
-Silence.
+Their bodies have been altered, but they can still operate equipment and use chemical-based attacks.
 
-The protagonist stares at the radio.
+**Gameplay:**
+- Fight altered scientists.
+- Avoid their chemical attacks.
+- Navigate laboratory hazards.
+- Deal with scientists and infected together.
+- Search research areas for useful information.
 
-Protagonist: "What facility?"
+These enemies introduce a different type of combat compared to the infected.
 
-He tries adjusting the frequency again.
+## 3. The Core Power Infrastructure
 
-Nothing.
+The protagonist discovers that the Core is connected to several power units that maintain its energy supply.
 
-Night falls.
+To reach and destroy the Core, the player must disable these power units.
 
-The protagonist blocks the front door and turns off the lights.
+**Gameplay:**
+- Explore different power sections.
+- Find access routes.
+- Solve environmental puzzles.
+- Fight enemies protecting the infrastructure.
+- Disable the power units.
 
-He sits beside the window.
+As the player disables the units, the facility begins changing. Lights fail, machinery shuts down and certain areas become accessible.
 
-Outside, several figures wander through the street.
+## 4. Deeper Facility
 
-He picks up the radio again.
+The protagonist moves further into the facility.
 
-Static.
+The environment becomes increasingly unstable as the Core loses its power supply.
 
-Then a faint voice.
+The player encounters more dangerous infected, altered scientists and environmental hazards.
 
-Radio: "Station 04... anyone... please..."
+Research records reveal more details about the experiment and what happened during the incident.
 
-He responds.
+**Gameplay:**
+- Explore restricted areas.
+- Fight stronger enemies.
+- Find supplies and ammunition.
+- Solve facility puzzles.
+- Navigate damaged machinery and hazardous areas.
 
-Protagonist: "I'm here! Where are you?!"
+## 5. The Final Area: The Core
 
-For a moment, there's a response.
+The protagonist finally reaches the Core.
 
-Radio: "If you're hearing this... follow the road north... Look for the emergency signs..."
+The Core originally started as an experimental energy reactor. However, the unknown energy interacted with the machinery and caused it to develop something resembling consciousness.
 
-The signal cuts out.
+It is now something between a machine and a living entity.
 
-Suddenly...
+Even after disabling its power infrastructure, the central structure remains active.
 
-[BANG! BANG! BANG!]
+The player must navigate the Core chamber, survive its remaining defensive systems and find a way to destroy the central structure.
 
-Something hits the front door.
+**Gameplay:**
+- Navigate the Core chamber.
+- Deal with remaining threats.
+- Avoid environmental hazards.
+- Complete the final objective.
+- Destroy the Core.
 
-The protagonist gets up.
+## 6. Ending
 
-Another hit.
+The protagonist successfully destroys the Core.
 
-He steps away from the door.
+The facility begins shutting down as the remaining machinery loses power.
 
-The banging stops.
+The energy phenomenon finally stops.
 
-A few seconds pass.
+The protagonist escapes the facility, bringing the experiment to an end.
 
-Then everything becomes silent.
+**NEXCORE: THE FINAL CORE - THE END**
 
-He slowly returns to the window.
+---
 
-Outside, a distant building has a faint red light flashing on its rooftop.
+# Enemy Types
 
-He looks towards it.
+## Infected
+Former humans affected by the Core incident. They are the most common enemies and appear throughout both parts.
 
-Protagonist: "Station 04..."
+## Runners
+Infected with unusual neurological changes. They move faster and are more aggressive than regular infected.
 
-He looks down at the radio.
+## Brutes
+Heavily altered infected with increased durability. They are rare and more difficult to deal with.
 
-Protagonist: "I need to find out what's happening."
+## Altered Scientists
+Former members of the research team who were exposed to the Core. They retain some intelligence and can use chemical-based attacks and laboratory equipment. They primarily appear in Part 2.
 
-The protagonist packs his supplies.
+---
 
-He takes one last look at the house.
+# Core Gameplay Systems
 
-Before leaving, he turns the radio on again.
+Both parts will use the following gameplay systems:
 
-Static.
+- Health and survival.
+- Ammunition and resource management.
+- Inventory.
+- Flashlight and battery management.
+- Object interaction.
+- Looting and scavenging.
+- Combat and enemy AI.
+- Environmental puzzles.
+- Exploration and progression.
 
-Then...
+The difficulty and enemy variety will increase throughout the two parts.
 
-Radio: "Attention... This is an automated emergency broadcast..."
+---
 
-A long pause.
+# Development Roadmap
 
-Radio: "The emergency response system is no longer operational."
+## Game 01: NexCore - The Incident
+**Technology:** Python + pygame-ce
 
-The protagonist stands still.
+The first game will cover the entire city section of the story, from the bus arrival to reaching the factory.
 
-Radio: "For your safety, remain indoors. Do not approach restricted areas."
+Main development goals:
+- Complete the city map.
+- Implement player movement and interaction.
+- Implement inventory and survival systems.
+- Implement lighting and flashlight mechanics.
+- Implement infected, runners and brutes.
+- Create exploration and combat encounters.
+- Complete the story through the factory ending.
 
-The transmission repeats.
+## Game 02: NexCore - The Final Core
+**Technology:** C++ + SDL3
 
-He turns off the radio.
+The second game will continue inside the factory and research facility.
 
-He walks downstairs and opens the door.
+Main development goals:
+- Create the research facility map.
+- Implement altered scientists.
+- Implement the Core power infrastructure.
+- Create environmental puzzles.
+- Design the final Core encounter.
+- Complete the story with the destruction of the Core.
 
-The street is covered in fog.
+---
 
-He checks the road north.
+# Established Story Decisions
 
-It's dangerous.
+1. The Core experiment caused the incident through radiation-like exposure combined with unknown energy.
+2. Infected are humans affected by the incident.
+3. Runners and Brutes are variations caused by the incident.
+4. Altered scientists retain some intelligence and knowledge of the facility.
+5. The Core is an experimental reactor that has developed something resembling life.
+6. Part 1 focuses on surviving the city and reaching the factory.
+7. Part 2 focuses on destroying the Core and ending the experiment.
+8. The protagonist initially knows nothing about the Core.
 
-But it's the only lead he has.
+**Note:** The protagonist's name and background, the exact number of power units, the detailed final encounter and the full consequences of destroying the Core are still to be decided.
 
-Protagonist: "Alright. Let's find this Station 04."
-
-[Camera slowly pulls away.]
-
-The protagonist walks into the abandoned street.
-
-The camera moves upward, revealing the ruined city.
-
-Far beyond the buildings, something flashes beneath the clouds.
-
-A strange blue light.
-
-[Screen fades to black.]
-
-END OF CHAPTER 1
